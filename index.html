@@ -106,8 +106,9 @@ header span.bump{animation:bump .45s var(--ease)}
 .pic img{display:block;width:100%;max-height:56vh;object-fit:cover}
 .card{max-height:88vh;overflow-y:auto}.card p.fin{margin-top:12px;font-size:18px;line-height:1.4}.card h2{color:#d6457f}
 .blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#menu{place-content:center;height:100vh;height:100dvh}
+#menu{display:flex;align-items:center;justify-content:center}
 #mscreen{margin:auto;position:relative;z-index:1}
+#mscreen h1{font-size:clamp(40px,11.5vw,104px);text-align:center;width:100%}.w{display:inline-block;white-space:nowrap}.opts{width:100%}
 </style></head><body>
 <svg id="game"></svg>
 <div id="menu"><div class="blobs"><b></b><b></b><b></b><b></b><b></b></div><div id="mscreen"></div></div>
@@ -344,7 +345,7 @@ const SCREENS={hello:{t:'HELLOJI!',o:[['Hello <span class="wave">👋</span>','b
 function menuShow(id,first){
   const m=$('mscreen');
   const go=()=>{const S=SCREENS[id];
-    m.innerHTML=`<h1 class="${S.shake?'shake':''}">${Array.from(S.t).map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('')}</h1><div class="opts">${S.o.map(([l,n],b)=>`<button class="mbtn" style="--b:${b}" data-n="${n}">${l}</button>`).join('')}</div>`;
+    m.innerHTML=`<h1 class="${S.shake?'shake':''}">${((n)=>S.t.split(' ').map(w=>`<span class="w">${Array.from(w).map(c=>`<span class="ch" style="--i:${n++}">${c}</span>`).join('')}</span>`).join(' '))(0)}</h1><div class="opts">${S.o.map(([l,n],b)=>`<button class="mbtn" style="--b:${b}" data-n="${n}">${l}</button>`).join('')}</div>`;
     m.classList.remove('out');
     m.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.n));
     m.querySelector('button').focus({preventScroll:true})};
